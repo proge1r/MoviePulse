@@ -1,0 +1,45 @@
+﻿@model Movie
+@{
+    ViewData["Title"] = Model.Title;
+    var similarMovies = ViewBag.SimilarMovies as List<Movie>;
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-4">
+            <img src="https://image.tmdb.org/t/p/w500/@Model.PosterPath" class="img-fluid rounded shadow" alt="@Model.Title">
+        </div>
+
+        <div class="col-md-8">
+            <h1 class="display-4">@Model.Title</h1>
+            <p class="text-muted">Release Date: @Model.ReleaseDate | Rating: ⭐ @Model.VoteAverage</p>
+            <hr />
+            <h3>Overview</h3>
+            <p class="lead">@Model.Overview</p>
+            <a asp-action="Index" class="btn btn-secondary mt-3">Back to List</a>
+        </div>
+    </div>
+
+    @if (similarMovies != null && similarMovies.Any())
+    {
+        <div class="mt-5">
+            <hr />
+            <h3 class="mb-4">Similar Movies You Might Like</h3>
+            <div class="row">
+                @foreach (var similar in similarMovies)
+                {
+                    <div class="col">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <a asp-action="Details" asp-route-id="@similar.Id" class="text-decoration-none text-dark">
+                                <img src="https://image.tmdb.org/t/p/w200/@similar.PosterPath" class="card-img-top rounded" alt="@similar.Title">
+                                <div class="card-body p-2 text-center">
+                                    <p class="small fw-bold mb-0">@similar.Title</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+</div>

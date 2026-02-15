@@ -1,0 +1,173 @@
+:root {
+    --bg-black: #000000;
+    --card-bg: #111111;
+    --border-orange: #FF8C00;
+    --text-main: #FFFFFF;
+    --text-muted: #FFFFFF; /* Изменено с серого на белый */
+    --accent-orange: #FF8C00;
+    --accent-hover: #E67E00;
+}
+
+body {
+    background-color: var(--bg-black);
+    color: var(--text-main);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Навигация */
+.navbar {
+    background-color: rgba(0, 0, 0, 0.9) !important;
+    border-bottom: 2px solid var(--border-orange) !important;
+}
+
+.navbar-brand {
+    color: var(--accent-orange) !important;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+/* Карточки фильмов */
+.card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-orange);
+    border-radius: 12px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    height: 100%;
+}
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 0 15px rgba(255, 140, 0, 0.4);
+    }
+
+/* Заголовки фильмов — Оранжевые */
+.card-title {
+    color: var(--accent-orange) !important;
+    font-weight: bold;
+}
+
+/* ВЕСЬ ТЕКСТ В КАРТОЧКЕ (Rating и цифры) — БЕЛЫЙ */
+.card-body,
+.card-text,
+.card-body span,
+.card-body small {
+    color: #FFFFFF !important;
+    font-weight: 500;
+    opacity: 1 !important; /* Убираем возможную прозрачность */
+}
+
+/* Поля ввода (Инпут поиска) */
+.form-control {
+    background-color: #1a1a1a;
+    border: 1px solid var(--border-orange);
+    color: #ffffff;
+    border-radius: 8px;
+}
+
+    .form-control:focus {
+        background-color: #000000;
+        border-color: #ffffff;
+        color: #ffffff;
+        box-shadow: 0 0 8px var(--border-orange);
+    }
+
+/* Кнопка поиска */
+.btn-primary {
+    background-color: transparent;
+    border: 2px solid var(--border-orange) !important;
+    color: var(--border-orange) !important;
+    font-weight: 800;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+    .btn-primary:hover {
+        background-color: var(--accent-orange) !important;
+        color: #000 !important;
+    }
+
+/* Кнопка View Details (Белая) */
+.card .btn {
+    color: #FFFFFF !important;
+    border: 1px solid #FFFFFF !important;
+    background-color: transparent;
+    font-weight: 600;
+    border-radius: 6px;
+    transition: 0.3s;
+    width: 100%;
+    margin-top: 10px;
+}
+
+    .card .btn:hover {
+        background-color: #FFFFFF !important;
+        color: #000000 !important;
+    }
+
+/* Футер */
+footer {
+    border-top: 1px solid var(--border-orange) !important;
+    color: #FFFFFF !important;
+}
+
+/* --- ФИНАЛЬНЫЙ СТИЛЬ ТЕКСТА И ЭЛЕМЕНТОВ --- */
+
+/* 1. Поиск: текст и подсказка */
+.form-control,
+.form-control::placeholder {
+    color: #FFFFFF !important;
+    opacity: 1 !important;
+}
+
+/* 2. Текст в карточках (Рейтинг, дата и любые мелкие надписи) */
+.card-body .text-muted,
+.card-body .small,
+.card-body p {
+    color: #FFFFFF !important;
+    --bs-text-opacity: 1 !important; /* Убираем серость Bootstrap 5 */
+}
+
+/* 3. Иконка звезды (оставляем акцентной) */
+.card-body i,
+.card-body .fa-star {
+    color: var(--border-orange) !important;
+}
+
+/* 4. Пагинация (нижние кнопки с цифрами) */
+.pagination .page-link {
+    background-color: var(--card-bg);
+    border-color: var(--border-orange);
+    color: #FFFFFF;
+    transition: 0.3s;
+}
+
+.pagination .page-item.active .page-link {
+    background-color: var(--border-orange);
+    border-color: var(--border-orange);
+    color: #000000;
+}
+
+.pagination .page-link:hover {
+    background-color: var(--border-orange);
+    color: #000000;
+}
+
+/* Глобальное решение для любого серого текста на всех страницах */
+.text-muted,
+p[class*="text-muted"],
+span[class*="text-muted"],
+small {
+    color: #FFFFFF !important;
+    --bs-text-opacity: 1 !important;
+    opacity: 1 !important;
+}
+
+/* Если текст внутри блока описания на странице Details */
+.row .col-md-8 p,
+.row .col-md-8 span {
+    color: #FFFFFF !important;
+}
+
+/* Чтобы заголовки Overview и Similar Movies не пострадали, если они оранжевые */
+h3, h4, .h3, .h4 {
+    color: var(--accent-orange) !important;
+}

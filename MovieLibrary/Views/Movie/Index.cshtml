@@ -1,0 +1,48 @@
+﻿@model MovieResponse
+@{
+    ViewData["Title"] = "Movie Library - Popular";
+}
+
+<div class="container mt-4">
+
+    <form asp-action="Index" method="get" class="row g-3 mb-5">
+        <div class="col-md-10">
+            <input type="text" name="searchQuery" value="@ViewBag.CurrentSearch" class="form-control" placeholder="Search for a movie...">
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary w-100">Search</button>
+        </div>
+    </form>
+
+    <div class="row">
+        @foreach (var movie in Model.Results)
+        {
+            <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                <div class="card h-100 shadow-sm">
+                    @if (!string.IsNullOrEmpty(movie.PosterPath))
+                    {
+                        <img src="https://image.tmdb.org/t/p/w500/@movie.PosterPath" class="card-img-top" alt="@movie.Title">
+                    }
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">@movie.Title</h5>
+
+                        <p class="text-white small">Rating: ⭐ @movie.VoteAverage</p>
+
+                        <a asp-action="Details" asp-route-id="@movie.Id" class="btn mt-auto">View Details</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <nav class="mt-4">
+        <ul class="pagination justify-content-center">
+            @for (int i = 1; i <= Math.Min(Model.TotalPages, 10); i++)
+            {
+                <li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+                    <a class="page-link" asp-action="Index" asp-route-searchQuery="@ViewBag.CurrentSearch" asp-route-page="@i">@i</a>
+                </li>
+            }
+        </ul>
+    </nav>
+</div>
